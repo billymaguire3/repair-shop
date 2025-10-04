@@ -1,8 +1,11 @@
-import { HomeIcon, File, UsersRound } from 'lucide-react';
+import { HomeIcon, File, UsersRound, LogOut } from 'lucide-react';
 import Link from 'next/link';
 
 import { NavButton } from '@/src/components/NavButton';
 import { ModeToggle } from '@/src/components/ModeToggle';
+import { LogoutLink } from '@kinde-oss/kinde-auth-nextjs/components';
+
+import { Button } from '@/src/components/ui/button';
 
 export function Header() {
   return (
@@ -18,6 +21,11 @@ export function Header() {
           <NavButton icon={File} href="/tickets" label="Tickets" />
           <NavButton icon={UsersRound} href="/customers" label="Customers" />
           <ModeToggle />
+          <Button asChild className="rounded-full" variant="ghost" size="icon" aria-label="Logout" title="Logout">
+            <LogoutLink>
+              <LogOut />
+            </LogoutLink>
+          </Button>
         </div>
       </div>
     </header>
